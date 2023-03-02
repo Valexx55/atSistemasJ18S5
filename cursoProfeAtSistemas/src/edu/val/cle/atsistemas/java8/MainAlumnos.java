@@ -18,8 +18,17 @@ public class MainAlumnos {
 		
 		//boolean test (Alumno a);
 		//Ahora los alumnos son execelentes si tienen más de un 5
+		
+		imprimirAlumnos(lista_alumnos, a -> a.getNota_media()>=5);
 		imprimirAlumnos(lista_alumnos, (Alumno a) -> a.getNota_media()>=5);
-		//imprimirAlumnos(lista_alumnos, a -> a.getNota_media()>=5);
+		imprimirAlumnos(lista_alumnos, (Alumno a) -> {
+			//si el cuerpo de la expresion lambada tiene más de una instrucción
+			//uso llaves para delimitar su alcance
+			//en ese caso, si la funcion devuevel algo debo usar return
+			 
+			 return a.getNota_media()>=5;
+			}
+		);
 		
 		lista_alumnos.sort(new ComparadorAlumnosEdad());
 		System.out.println("Lista ORDENADA POR EDAD ASC= " + lista_alumnos);
