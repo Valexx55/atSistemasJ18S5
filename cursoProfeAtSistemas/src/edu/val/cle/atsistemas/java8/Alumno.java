@@ -7,6 +7,13 @@ public class Alumno {
 	//BEAN, POJO, MODELO, DTO
 	//nombre, edad, notas, notamedia
 	private String nombre;
+	public Alumno(String nombre, int nota_media) {
+		super();
+		this.nombre = nombre;
+		this.nota_media = nota_media;
+	}
+
+
 	private int edad;
 	private int[] notas;
 	private int nota_media;
@@ -55,8 +62,7 @@ public class Alumno {
 	
 	@Override
 	public String toString() {
-		return "Alumno [nombre=" + nombre + ", edad=" + edad + ", notas=" + Arrays.toString(notas) + ", nota_media="
-				+ nota_media + "]";
+		return "Alumno [nombre=" + nombre + " nota_media= "+ nota_media + "]";
 	}
 	
 	
