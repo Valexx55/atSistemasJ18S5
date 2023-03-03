@@ -1,6 +1,6 @@
 package edu.val.cle.atsistemas.java8;
 
-public class Curso {
+public class Curso implements Comparable<Curso> {
 	
 	private String titulo;
 	private float duracion;//duracion en horas
@@ -42,6 +42,13 @@ public class Curso {
 	public String toString() {
 		return "Curso [titulo=" + titulo + ", duracion=" + duracion + ", alumnos=" + alumnos + ", videos=" + videos
 				+ "]";
+	}
+	
+	//orden natural
+	@Override
+	public int compareTo(Curso o) {
+		// TODO Auto-generated method stub
+		return 0;
 	}
 	
 	

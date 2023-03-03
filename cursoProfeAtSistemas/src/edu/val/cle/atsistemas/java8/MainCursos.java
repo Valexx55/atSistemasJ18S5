@@ -18,12 +18,13 @@ public class MainCursos {
 		listaCursos.add(new Curso("MAGNOLIA", 4.5f, 15, 54));
 		
 		
-		//Obtener la cantidad de cursos con duración mayor a 5 horas
+		//1obtener la cantidad de cursos con duración mayor a 5 horas
 		System.out.println("La cantidad de cursos mayor a 5 horas es " +listaCursos.stream().filter(c-> c.getDuracion()>5).count());
-		System.out.println("La cantidad de cursos menor a 2 horas es" + 
+		//2obtener la cantidad de cursos con duración MENOR A 2 HORAS
+		System.out.println("La cantidad de cursos menor a 2 horas es " + 
 				listaCursos.stream()
 							.filter(curso -> curso.getDuracion() < 2)
-		 					.peek(curso -> System.out.println("" + curso.getTitulo()))
+		 					//.peek(curso -> System.out.println("" + curso.getTitulo()))
 		 					.count());
 	  //Listar el título de aquellos cursos con más de 50 videos
 		System.out.println("Cursos con más de 50 videos");
@@ -41,6 +42,33 @@ public class MainCursos {
 		.sorted((c1, c2)-> (int)(c2.getDuracion()-c1.getDuracion()))//Comparator.comparing(Curso::getDuracion).reversed()
 		.limit(3)
 	    .forEach(curso->System.out.println(curso.getTitulo()));
+		
+		//
+		//5 Mostrar todos aquellos cursos cuya duración supere el promedio de duración en horas del conjunto
+		System.out.println("Mostrar todos aquellos cursos cuya duración supere el promedio de duración en horas del conjunto ");
+		double average = listaCursos.stream().mapToDouble(Curso::getDuracion).average().orElse(0.0);
+		listaCursos.stream().filter(curso -> curso.getDuracion() > average).collect(Collectors.toList())
+				.forEach(System.out::println);
+		//5 Mostrar todos aquellos cursos cuya duración supere el promedio de duración en horas del conjunto ALT2
+		//listaCursos.stream().sorted((c1, c2)-> (int)(c2.getDuracion()-c1.getDuracion()))
+		//		.limit(listaCursos.size()/2+1).forEach(c->System.out.println())
+	
+		//6 Mostrar la duración total de los cursos	
+		System.out.println("Duración total de los cursos " +
+		listaCursos.stream().map(c -> c.getDuracion()).mapToDouble(i -> i.doubleValue()).sum());
+		
+		//6 Mostrar la duración total de los cursos alt 2
+		System.out.println("Duración total de los cursos: " + listaCursos.stream().mapToDouble(Curso::getDuracion).sum());
+		
+		//Curso::getDuracion METHOD REFEFRENCE - forma abreviada lambda
+		
+		/* TAREA PENDIENTE TODO: */
+		/*
+		 * Crear una lista de string con los titulos de todos los cursos
+		   Mostrar todos aquellos cursos cuya duración supere el promedio de duración en horas del conjunto
+		   Mostrar la duración de los cursos con menos de 500 alumnos
+		 * */
+		
 	}
 
 }
