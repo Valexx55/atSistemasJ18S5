@@ -20,7 +20,7 @@ public class MainAlumnos {
 		//Ahora los alumnos son execelentes si tienen más de un 5
 		
 		imprimirAlumnos(lista_alumnos, a -> a.getNota_media()>=5);
-		imprimirAlumnos(lista_alumnos, (Alumno a) -> a.getNota_media()>=5);
+		imprimirAlumnos(lista_alumnos, (var a) -> a.getNota_media()>=5);
 		imprimirAlumnos(lista_alumnos, (Alumno a) -> {
 			//si el cuerpo de la expresion lambada tiene más de una instrucción
 			//uso llaves para delimitar su alcance
