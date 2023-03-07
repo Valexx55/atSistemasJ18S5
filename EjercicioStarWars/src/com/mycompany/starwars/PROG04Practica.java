@@ -7,6 +7,14 @@ import java.util.Scanner;
  * @author gatal
  */
 
+//TODO HACED UNA VERSIÓN ALTERNATIVA A LA DADA, QUE FUNCIONE IGUAL, SOLO QUE AÑADA ESTO
+//AL FUNCIONAMIENTO DEL JUEGO, ADD LO SIGUIENTE
+//CUANDO EL USUARIO ACABE (YA GANE O PIERDA)
+//HAY QUE ESCRIBIR EN UN FICHERO DE TEXTO, EL NIVEL AL QUE HA LLEGADO Y LA FECHA CON LA HORA
+
+//aplicando el máximo de NOVEDADES VISTAS (al menos 3)
+//DIAGRAMA DE CLASES/paquetes-- CUANTAS CLASES HACÉIS
+
 public class PROG04Practica {
     
     //Crear un objeto para poder leer del teclado, poner static para poder usar
